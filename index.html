@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Step Away Lodging | Oregon Coast Vacation Rentals</title>
+<meta name="description" content="Step Away Lodging offers beautifully maintained vacation rental homes on the Oregon Coast. Book your escape today.">
+<style>
+  :root{
+    --navy:#1e2a38;
+    --sand:#f4ede1;
+    --sea:#3d7b8a;
+    --sea-dark:#2c5a66;
+    --coral:#e2725b;
+    --text:#2c2c2c;
+    --white:#ffffff;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:'Georgia',serif;color:var(--text);background:var(--white);line-height:1.6;}
+  h1,h2,h3,h4{font-family:'Helvetica Neue',Arial,sans-serif;letter-spacing:0.5px;}
+  a{color:inherit;text-decoration:none;}
+  img{max-width:100%;display:block;}
+  .container{max-width:1200px;margin:0 auto;padding:0 24px;}
+
+  /* Top bar */
+  .topbar{background:var(--navy);color:var(--sand);font-size:13px;padding:8px 0;}
+  .topbar .container{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;}
+  .topbar a{color:var(--sand);}
+
+  /* Header / nav */
+  header{background:var(--white);border-bottom:1px solid #e8e2d5;position:sticky;top:0;z-index:50;}
+  .navwrap{display:flex;align-items:center;justify-content:space-between;padding:16px 0;}
+  .logo{font-family:'Helvetica Neue',Arial,sans-serif;font-size:24px;font-weight:700;color:var(--sea-dark);}
+  .logo span{color:var(--coral);}
+  nav ul{list-style:none;display:flex;gap:28px;font-size:14px;font-weight:600;text-transform:uppercase;}
+  nav a:hover{color:var(--coral);}
+  .navwrap .cta{background:var(--coral);color:var(--white);padding:10px 20px;border-radius:4px;font-size:13px;font-weight:700;text-transform:uppercase;}
+  .menu-toggle{display:none;background:none;border:none;font-size:24px;cursor:pointer;}
+
+  /* Hero */
+  .hero{position:relative;height:70vh;min-height:420px;background:linear-gradient(rgba(20,35,45,0.35),rgba(20,35,45,0.45)),url('https://picsum.photos/seed/stepaway-hero/1600/900') center/cover;display:flex;align-items:center;color:var(--white);}
+  .hero-content{max-width:640px;}
+  .hero-content h1{font-size:44px;line-height:1.15;margin-bottom:16px;}
+  .hero-content p{font-size:18px;margin-bottom:24px;}
+  .hero-buttons a{display:inline-block;padding:14px 28px;border-radius:4px;font-size:14px;font-weight:700;text-transform:uppercase;margin-right:12px;margin-bottom:12px;}
+  .btn-primary{background:var(--coral);color:var(--white);}
+  .btn-outline{border:2px solid var(--white);color:var(--white);}
+
+  /* Featured tiles */
+  .tiles{margin-top:-70px;position:relative;z-index:10;}
+  .tiles .container{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+  .tile{background:var(--white);border-radius:6px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,0.12);}
+  .tile img{height:160px;object-fit:cover;width:100%;}
+  .tile-body{padding:18px;}
+  .tile-body h3{font-size:18px;color:var(--sea-dark);margin-bottom:6px;}
+  .tile-body p{font-size:13px;color:#666;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:12px;}
+  .tile-body a{font-size:13px;font-weight:700;color:var(--coral);text-transform:uppercase;}
+
+  /* Intro */
+  .intro{padding:100px 0 60px;}
+  .intro h2{font-size:30px;color:var(--sea-dark);margin-bottom:20px;}
+  .intro p{margin-bottom:16px;max-width:820px;color:#444;}
+  .intro strong{color:var(--sea-dark);}
+
+  /* Communities */
+  .communities{background:var(--sand);padding:60px 0;}
+  .communities .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:30px;}
+  .community-card{background:var(--white);border-radius:6px;overflow:hidden;box-shadow:0 4px 14px rgba(0,0,0,0.06);}
+  .community-card img{height:170px;object-fit:cover;width:100%;}
+  .community-card .body{padding:20px;}
+  .community-card h3{color:var(--sea-dark);font-size:18px;margin-bottom:8px;}
+  .community-card p{font-size:14px;color:#555;}
+
+  /* Two column: mailing list / have a rental */
+  .split{padding:70px 0;}
+  .split .container{display:grid;grid-template-columns:1fr 1fr;gap:40px;}
+  .split-card{background:var(--sea);color:var(--white);padding:40px;border-radius:6px;}
+  .split-card:nth-child(2){background:var(--navy);}
+  .split-card h3{font-size:22px;margin-bottom:12px;}
+  .split-card p{font-size:14px;margin-bottom:20px;opacity:0.9;}
+  .split-card form{display:flex;gap:10px;flex-wrap:wrap;}
+  .split-card input[type=email]{flex:1;min-width:180px;padding:12px;border:none;border-radius:4px;}
+  .split-card button{background:var(--coral);color:var(--white);border:none;padding:12px 20px;border-radius:4px;font-weight:700;text-transform:uppercase;cursor:pointer;}
+  .split-card a.phone{color:var(--white);font-weight:700;text-decoration:underline;}
+
+  /* Blog */
+  .blog{padding:60px 0 80px;}
+  .blog h2{font-size:26px;color:var(--sea-dark);margin-bottom:30px;text-align:center;}
+  .blog .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+  .post{border:1px solid #eee;border-radius:6px;overflow:hidden;}
+  .post img{height:140px;object-fit:cover;width:100%;}
+  .post .body{padding:16px;}
+  .post h4{font-size:15px;color:var(--sea-dark);}
+
+  /* Footer */
+  footer{background:var(--navy);color:var(--sand);padding:50px 0 20px;font-size:14px;}
+  .footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:30px;margin-bottom:30px;}
+  footer h4{color:var(--white);margin-bottom:14px;font-size:15px;text-transform:uppercase;}
+  footer ul{list-style:none;}
+  footer li{margin-bottom:8px;}
+  footer a:hover{color:var(--coral);}
+  .socials{display:flex;gap:14px;margin-top:10px;}
+  .socials a{width:34px;height:34px;border:1px solid var(--sand);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;}
+  .copyright{border-top:1px solid rgba(255,255,255,0.15);padding-top:16px;text-align:center;font-size:12px;opacity:0.8;}
+
+  @media (max-width:860px){
+    nav{display:none;}
+    .menu-toggle{display:block;}
+    .tiles .container{grid-template-columns:1fr;}
+    .communities .grid{grid-template-columns:1fr;}
+    .split .container{grid-template-columns:1fr;}
+    .blog .grid{grid-template-columns:1fr;}
+    .footer-grid{grid-template-columns:1fr;}
+    .hero-content h1{font-size:32px;}
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="container">
+    <span>9am to 9pm daily</span>
+    <span><a href="tel:5555550123">555-555-0123</a> &nbsp;|&nbsp; <a href="mailto:stay@stepawaylodging.com">stay@stepawaylodging.com</a></span>
+  </div>
+</div>
+
+<header>
+  <div class="container navwrap">
+    <a href="#" class="logo">Step Away<span>Lodging</span></a>
+    <nav>
+      <ul>
+        <li><a href="#homes">All Homes</a></li>
+        <li><a href="#pet-friendly">Pet Friendly</a></li>
+        <li><a href="#specials">Specials</a></li>
+        <li><a href="#location">Our Location</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <a href="#homes" class="cta">View Homes</a>
+    <button class="menu-toggle" aria-label="Menu">&#9776;</button>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container hero-content">
+    <h1>A Return to Simpler Times on the Oregon Coast</h1>
+    <p>Step Away Lodging offers beautifully maintained vacation rental homes across the Oregon Coast &mdash; your escape starts here.</p>
+    <div class="hero-buttons">
+      <a href="#homes" class="btn-primary">View Our Homes</a>
+      <a href="#contact" class="btn-outline">Ask a Question</a>
+    </div>
+  </div>
+</section>
+
+<section class="tiles" id="homes">
+  <div class="container">
+    <div class="tile">
+      <img src="https://picsum.photos/seed/stepaway-vacation/500/320" alt="Vacation Homes">
+      <div class="tile-body">
+        <h3>Vacation Homes</h3>
+        <p>Clean, well-kept rentals available</p>
+        <a href="#homes">View Homes &rarr;</a>
+      </div>
+    </div>
+    <div class="tile" id="specials">
+      <img src="https://picsum.photos/seed/stepaway-specials/500/320" alt="Rental Specials">
+      <div class="tile-body">
+        <h3>Rental Specials</h3>
+        <p>Seasonal deals on select homes</p>
+        <a href="#specials">View Specials &rarr;</a>
+      </div>
+    </div>
+    <div class="tile" id="pet-friendly">
+      <img src="https://picsum.photos/seed/stepaway-pet/500/320" alt="Pet Friendly Homes">
+      <div class="tile-body">
+        <h3>Pet Friendly Homes</h3>
+        <p>Bring the whole family along</p>
+        <a href="#pet-friendly">View Homes &rarr;</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="intro">
+  <div class="container">
+    <h2>The Oregon Coast's Newest Collection of Vacation Rentals</h2>
+    <p>Come visit the magnificent Oregon Coast today. Step Away Lodging offers a hand-picked collection of well-maintained vacation homes along the coastline &mdash; from cozy family cottages to relaxed waterfront retreats. Whichever home you choose, you'll be just steps from miles of sandy beach, perfect for beachcombing, sunset walks, and unforgettable coastal getaways.</p>
+    <p>Every home in our portfolio is personally inspected and maintained to our standards, so you can book with confidence and focus on making memories with the people you love.</p>
+  </div>
+</section>
+
+<section class="communities" id="location">
+  <div class="container">
+    <h2 style="color:var(--sea-dark);font-size:26px;">Where You'll Stay</h2>
+    <div class="grid">
+      <div class="community-card">
+        <img src="https://picsum.photos/seed/stepaway-community1/500/320" alt="Coastal cottage community">
+        <div class="body">
+          <h3>Coastal Cottage Community</h3>
+          <p>New England-style beach cottages with front porches, a central green, and walking trails just steps from the sand.</p>
+        </div>
+      </div>
+      <div class="community-card">
+        <img src="https://picsum.photos/seed/stepaway-community2/500/320" alt="Ocean view neighborhood">
+        <div class="body">
+          <h3>Ocean View Neighborhood</h3>
+          <p>Family-friendly homes with a seasonal pool, workout room, and a large children's play area nearby.</p>
+        </div>
+      </div>
+      <div class="community-card">
+        <img src="https://picsum.photos/seed/stepaway-community3/500/320" alt="Bay waterfront homes">
+        <div class="body">
+          <h3>Bay Waterfront Homes</h3>
+          <p>Quiet waterfront properties along the bay, ideal for kayaking, crabbing, and slow coastal mornings.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="split">
+  <div class="container">
+    <div class="split-card">
+      <h3>Mailing List</h3>
+      <p>A few times a year we'll send you seasonal specials and let you know when we have unexpected openings.</p>
+      <form onsubmit="event.preventDefault(); alert('Thanks for signing up!');">
+        <input type="email" placeholder="Your email address" required>
+        <button type="submit">Send</button>
+      </form>
+    </div>
+    <div class="split-card" id="contact">
+      <h3>Have a Rental?</h3>
+      <p>Step Away Lodging can help you realize the full potential of your vacation home. Reach out to Maxwell Ward to learn more.</p>
+      <p><a class="phone" href="tel:5555550123">555-555-0123</a> &nbsp;/&nbsp; <a class="phone" href="mailto:stay@stepawaylodging.com">stay@stepawaylodging.com</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="blog">
+  <div class="container">
+    <h2>From The Blog</h2>
+    <div class="grid">
+      <div class="post">
+        <img src="https://picsum.photos/seed/stepaway-blog1/400/260" alt="Blog post">
+        <div class="body"><h4>It's Time to Recharge at the Coast</h4></div>
+      </div>
+      <div class="post">
+        <img src="https://picsum.photos/seed/stepaway-blog2/400/260" alt="Blog post">
+        <div class="body"><h4>Summer Vacation Specials Are Here</h4></div>
+      </div>
+      <div class="post">
+        <img src="https://picsum.photos/seed/stepaway-blog3/400/260" alt="Blog post">
+        <div class="body"><h4>Celebrate the Long Weekend on the Coast</h4></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h4>Step Away Lodging</h4>
+        <p style="max-width:320px;opacity:0.85;">Beautifully maintained vacation rental homes on the Oregon Coast. Managed by Maxwell Ward.</p>
+        <div class="socials">
+          <a href="#" aria-label="Facebook">f</a>
+          <a href="#" aria-label="Instagram">i</a>
+          <a href="#" aria-label="X">x</a>
+        </div>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="#homes">Vacation Rentals</a></li>
+          <li><a href="#pet-friendly">Pet Friendly</a></li>
+          <li><a href="#specials">Specials</a></li>
+          <li><a href="#location">Our Location</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li>Maxwell Ward</li>
+          <li><a href="tel:5555550123">555-555-0123</a></li>
+          <li><a href="mailto:stay@stepawaylodging.com">stay@stepawaylodging.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copyright">
+      Step Away Lodging &copy; 2026. All rights reserved.
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
