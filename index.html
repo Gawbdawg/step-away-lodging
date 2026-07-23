@@ -64,7 +64,7 @@
 
 <section class="tiles" id="homes">
   <div class="container">
-    <div class="tile">
+    <div class="tile reveal">
       <img src="https://www.bellabeachrentals.com/wp-content/uploads/2020/11/bella-beach-beachfront.jpg" alt="Vacation Homes">
       <div class="tile-body">
         <h3>Vacation Homes</h3>
@@ -72,7 +72,7 @@
         <a href="vacation-rentals.html">View Homes &rarr;</a>
       </div>
     </div>
-    <div class="tile">
+    <div class="tile reveal">
       <img src="https://www.bellabeachrentals.com/wp-content/uploads/2020/11/bella-beach-family.jpg" alt="Rental Specials">
       <div class="tile-body">
         <h3>Rental Specials</h3>
@@ -80,7 +80,7 @@
         <a href="specials.html">View Specials &rarr;</a>
       </div>
     </div>
-    <div class="tile">
+    <div class="tile reveal">
       <img src="https://www.bellabeachrentals.com/wp-content/uploads/2020/11/bella-beach-dog.jpg" alt="Pet Friendly Homes">
       <div class="tile-body">
         <h3>Pet Friendly Homes</h3>
@@ -103,7 +103,7 @@
   <div class="container">
     <h2 style="color:var(--sea-dark);font-size:26px;">Where You'll Stay</h2>
     <div class="grid">
-      <div class="community-card">
+      <div class="community-card reveal">
         <img src="https://www.bellabeachrentals.com/wp-content/uploads/2020/12/americana-1.jpg" alt="Americana">
         <div class="body">
           <div class="meta">Bella Beach | Pet-Friendly | Hot Tub</div>
@@ -112,7 +112,7 @@
           <div class="price">Starts at $250/night</div>
         </div>
       </div>
-      <div class="community-card">
+      <div class="community-card reveal">
         <img src="https://www.bellabeachrentals.com/wp-content/uploads/2026/05/001-4-1024x685.jpg" alt="Barefoot Bungalow">
         <div class="body">
           <div class="meta">Bella Beach | Pet-Friendly | Hot Tub</div>
@@ -121,7 +121,7 @@
           <div class="price">Starts at $200/night</div>
         </div>
       </div>
-      <div class="community-card">
+      <div class="community-card reveal">
         <img src="https://www.bellabeachrentals.com/wp-content/uploads/2026/06/004-3-1024x684.jpg" alt="Beach Bungalow by the Sea">
         <div class="body">
           <div class="meta">Bella Beach | Pet-Friendly | Fire Pit</div>
@@ -130,7 +130,7 @@
           <div class="price">Starts at $175/night</div>
         </div>
       </div>
-      <div class="community-card">
+      <div class="community-card reveal">
         <img src="https://www.bellabeachrentals.com/wp-content/uploads/2026/06/039-2-1024x683.jpg" alt="Ebb and Flow">
         <div class="body">
           <div class="meta">Lincoln City | Waterfront | Pet-Friendly</div>
@@ -139,7 +139,7 @@
           <div class="price">Starts at $250/night</div>
         </div>
       </div>
-      <div class="community-card">
+      <div class="community-card reveal">
         <img src="https://www.bellabeachrentals.com/wp-content/uploads/2023/08/1-1.jpg" alt="Sea Glass Cottage">
         <div class="body">
           <div class="meta">Lincoln City | Waterfront | Extended Stay</div>
@@ -148,7 +148,7 @@
           <div class="price">$2,500/month</div>
         </div>
       </div>
-      <div class="community-card">
+      <div class="community-card reveal">
         <img src="https://www.bellabeachrentals.com/wp-content/uploads/2026/04/28869003_2kx-1024x768.jpg" alt="Ocean Peak Ridge">
         <div class="body">
           <div class="meta">Olivia Beach, Lincoln City | Ocean Views</div>
@@ -185,15 +185,15 @@
   <div class="container">
     <h2>From The Blog</h2>
     <div class="grid">
-      <div class="post">
+      <div class="post reveal">
         <img src="https://www.bellabeachrentals.com/wp-content/uploads/2020/12/americanas-paris-suite-1.jpg" alt="Blog post">
         <div class="body"><h4>It's Time to Recharge at the Coast</h4></div>
       </div>
-      <div class="post">
+      <div class="post reveal">
         <img src="https://www.bellabeachrentals.com/wp-content/uploads/2026/05/035-1024x682.jpg" alt="Blog post">
         <div class="body"><h4>Summer Vacation Specials Are Here</h4></div>
       </div>
-      <div class="post">
+      <div class="post reveal">
         <img src="https://www.bellabeachrentals.com/wp-content/uploads/2020/11/bella-beach-family.jpg" alt="Blog post">
         <div class="body"><h4>Celebrate the Long Weekend on the Coast</h4></div>
       </div>
@@ -240,5 +240,30 @@
   </div>
 </footer>
 
+<script>
+document.querySelectorAll('.menu-toggle').forEach(function(btn){
+  btn.addEventListener('click', function(){
+    document.querySelector('nav').classList.toggle('open');
+  });
+});
+var siteHeader = document.querySelector('header');
+window.addEventListener('scroll', function(){
+  if (window.scrollY > 10) siteHeader.classList.add('scrolled');
+  else siteHeader.classList.remove('scrolled');
+});
+if ('IntersectionObserver' in window) {
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        io.unobserve(entry.target);
+      }
+    });
+  }, {threshold: 0.15});
+  document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+} else {
+  document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('visible'); });
+}
+</script>
 </body>
 </html>
