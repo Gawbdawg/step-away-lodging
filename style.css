@@ -1,0 +1,154 @@
+:root{
+  --navy:#1e2a38;
+  --sand:#f4ede1;
+  --sea:#3d7b8a;
+  --sea-dark:#2c5a66;
+  --coral:#e2725b;
+  --text:#2c2c2c;
+  --white:#ffffff;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Georgia',serif;color:var(--text);background:var(--white);line-height:1.6;}
+h1,h2,h3,h4{font-family:'Helvetica Neue',Arial,sans-serif;letter-spacing:0.5px;}
+a{color:inherit;text-decoration:none;}
+img{max-width:100%;display:block;}
+.container{max-width:1200px;margin:0 auto;padding:0 24px;}
+
+/* Top bar */
+.topbar{background:var(--navy);color:var(--sand);font-size:13px;padding:8px 0;}
+.topbar .container{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;}
+.topbar a{color:var(--sand);}
+
+/* Header / nav */
+header{background:var(--white);border-bottom:1px solid #e8e2d5;position:sticky;top:0;z-index:50;}
+.navwrap{display:flex;align-items:center;justify-content:space-between;padding:16px 0;gap:20px;}
+.logo{font-family:'Helvetica Neue',Arial,sans-serif;font-size:24px;font-weight:700;color:var(--sea-dark);white-space:nowrap;}
+.logo span{color:var(--coral);}
+nav{flex:1;}
+nav > ul{list-style:none;display:flex;gap:22px;font-size:13px;font-weight:600;text-transform:uppercase;flex-wrap:wrap;}
+nav > ul > li{position:relative;}
+nav a:hover{color:var(--coral);}
+nav .dropdown{display:none;position:absolute;top:100%;left:0;background:var(--white);box-shadow:0 8px 20px rgba(0,0,0,0.12);border-radius:4px;padding:10px 0;min-width:200px;z-index:60;}
+nav li:hover .dropdown{display:block;}
+nav .dropdown li{padding:0;}
+nav .dropdown a{display:block;padding:8px 18px;font-size:12px;font-weight:600;white-space:nowrap;}
+nav .dropdown a:hover{background:var(--sand);}
+.navwrap .cta{background:var(--coral);color:var(--white);padding:10px 20px;border-radius:4px;font-size:13px;font-weight:700;text-transform:uppercase;white-space:nowrap;}
+.menu-toggle{display:none;background:none;border:none;font-size:24px;cursor:pointer;}
+
+/* Hero (home) */
+.hero{position:relative;height:70vh;min-height:420px;background:linear-gradient(rgba(20,35,45,0.35),rgba(20,35,45,0.45)),url('https://www.bellabeachrentals.com/wp-content/uploads/2020/11/bella-beach-beachfront.jpg') center/cover;display:flex;align-items:center;color:var(--white);}
+.hero-content{max-width:640px;}
+.hero-content h1{font-size:44px;line-height:1.15;margin-bottom:16px;}
+.hero-content p{font-size:18px;margin-bottom:24px;}
+.hero-buttons a{display:inline-block;padding:14px 28px;border-radius:4px;font-size:14px;font-weight:700;text-transform:uppercase;margin-right:12px;margin-bottom:12px;}
+.btn-primary{background:var(--coral);color:var(--white);}
+.btn-outline{border:2px solid var(--white);color:var(--white);}
+
+/* Page hero (subpages) */
+.page-hero{background:linear-gradient(rgba(20,35,45,0.55),rgba(20,35,45,0.55)),url('https://www.bellabeachrentals.com/wp-content/uploads/2020/11/bella-beach-family.jpg') center/cover;color:var(--white);padding:70px 0;text-align:center;}
+.page-hero h1{font-size:34px;margin-bottom:10px;}
+.page-hero p{font-size:15px;opacity:0.9;}
+.page-hero .quick-call{margin-top:16px;font-size:14px;}
+.page-hero .quick-call a{text-decoration:underline;font-weight:700;}
+
+/* Featured tiles */
+.tiles{margin-top:-70px;position:relative;z-index:10;}
+.tiles .container{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+.tile{background:var(--white);border-radius:6px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,0.12);}
+.tile img{height:160px;object-fit:cover;width:100%;}
+.tile-body{padding:18px;}
+.tile-body h3{font-size:18px;color:var(--sea-dark);margin-bottom:6px;}
+.tile-body p{font-size:13px;color:#666;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:12px;}
+.tile-body a{font-size:13px;font-weight:700;color:var(--coral);text-transform:uppercase;}
+
+/* Intro */
+.intro{padding:100px 0 60px;}
+.intro.no-overlap{padding:60px 0;}
+.intro h2{font-size:30px;color:var(--sea-dark);margin-bottom:20px;}
+.intro p{margin-bottom:16px;max-width:820px;color:#444;}
+.intro strong{color:var(--sea-dark);}
+
+/* Communities / property grid */
+.communities{background:var(--sand);padding:60px 0;}
+.communities .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:30px;}
+.community-card{background:var(--white);border-radius:6px;overflow:hidden;box-shadow:0 4px 14px rgba(0,0,0,0.06);}
+.community-card img{height:170px;object-fit:cover;width:100%;}
+.community-card .body{padding:20px;}
+.community-card h3{color:var(--sea-dark);font-size:18px;margin-bottom:8px;}
+.community-card p{font-size:14px;color:#555;}
+.community-card .meta{font-size:12px;color:var(--coral);font-weight:700;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:8px;}
+.community-card .price{font-size:14px;color:var(--sea-dark);font-weight:700;margin-top:10px;}
+.community-card .cta-row{margin-top:12px;}
+.community-card .cta-row a{font-size:12px;font-weight:700;color:var(--coral);text-transform:uppercase;}
+
+/* Plain content section (policies, our-location, etc.) */
+.page-content{padding:60px 0 80px;}
+.page-content h2{font-size:26px;color:var(--sea-dark);margin:36px 0 14px;}
+.page-content h2:first-child{margin-top:0;}
+.page-content h3{font-size:18px;color:var(--sea-dark);margin:24px 0 8px;}
+.page-content p{margin-bottom:14px;max-width:820px;color:#444;}
+.page-content ul, .page-content ol{margin:0 0 16px 22px;max-width:800px;color:#444;}
+.page-content li{margin-bottom:6px;}
+.page-content .faq dt{font-weight:700;color:var(--sea-dark);margin-top:18px;}
+.page-content .faq dd{margin:6px 0 0;max-width:800px;color:#444;}
+.page-content .callout{background:var(--sand);border-left:4px solid var(--coral);padding:16px 20px;margin:20px 0;max-width:800px;}
+.page-content .link-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px 24px;margin-bottom:20px;}
+.page-content .link-grid a{font-size:14px;color:var(--sea-dark);text-decoration:underline;}
+
+/* Two column: mailing list / have a rental */
+.split{padding:70px 0;}
+.split .container{display:grid;grid-template-columns:1fr 1fr;gap:40px;}
+.split-card{background:var(--sea);color:var(--white);padding:40px;border-radius:6px;}
+.split-card:nth-child(2){background:var(--navy);}
+.split-card h3{font-size:22px;margin-bottom:12px;}
+.split-card p{font-size:14px;margin-bottom:20px;opacity:0.9;}
+.split-card form{display:flex;gap:10px;flex-wrap:wrap;}
+.split-card input[type=email],
+.split-card input[type=text]{flex:1;min-width:180px;padding:12px;border:none;border-radius:4px;}
+.split-card button{background:var(--coral);color:var(--white);border:none;padding:12px 20px;border-radius:4px;font-weight:700;text-transform:uppercase;cursor:pointer;}
+.split-card a.phone{color:var(--white);font-weight:700;text-decoration:underline;}
+
+/* Contact form */
+.contact-form{padding:60px 0 80px;}
+.contact-form .grid{display:grid;grid-template-columns:1.2fr 1fr;gap:50px;}
+.contact-form form{display:grid;gap:14px;}
+.contact-form label{font-size:13px;font-weight:700;color:var(--sea-dark);text-transform:uppercase;}
+.contact-form input, .contact-form textarea, .contact-form select{padding:12px;border:1px solid #ddd;border-radius:4px;font-family:inherit;font-size:14px;}
+.contact-form textarea{min-height:120px;}
+.contact-form button{background:var(--coral);color:var(--white);border:none;padding:14px 24px;border-radius:4px;font-weight:700;text-transform:uppercase;cursor:pointer;justify-self:start;}
+.contact-side h3{color:var(--sea-dark);font-size:20px;margin-bottom:12px;}
+.contact-side p{margin-bottom:10px;color:#444;}
+
+/* Blog */
+.blog{padding:60px 0 80px;}
+.blog h2{font-size:26px;color:var(--sea-dark);margin-bottom:30px;text-align:center;}
+.blog .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+.post{border:1px solid #eee;border-radius:6px;overflow:hidden;}
+.post img{height:140px;object-fit:cover;width:100%;}
+.post .body{padding:16px;}
+.post h4{font-size:15px;color:var(--sea-dark);}
+
+/* Footer */
+footer{background:var(--navy);color:var(--sand);padding:50px 0 20px;font-size:14px;}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:30px;margin-bottom:30px;}
+footer h4{color:var(--white);margin-bottom:14px;font-size:15px;text-transform:uppercase;}
+footer ul{list-style:none;}
+footer li{margin-bottom:8px;}
+footer a:hover{color:var(--coral);}
+.socials{display:flex;gap:14px;margin-top:10px;}
+.socials a{width:34px;height:34px;border:1px solid var(--sand);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;}
+.copyright{border-top:1px solid rgba(255,255,255,0.15);padding-top:16px;text-align:center;font-size:12px;opacity:0.8;}
+
+@media (max-width:860px){
+  nav{display:none;}
+  .menu-toggle{display:block;}
+  .tiles .container{grid-template-columns:1fr;}
+  .communities .grid{grid-template-columns:1fr;}
+  .split .container{grid-template-columns:1fr;}
+  .blog .grid{grid-template-columns:1fr;}
+  .footer-grid{grid-template-columns:1fr;}
+  .hero-content h1{font-size:32px;}
+  .contact-form .grid{grid-template-columns:1fr;}
+  .page-content .link-grid{grid-template-columns:repeat(2,1fr);}
+}
